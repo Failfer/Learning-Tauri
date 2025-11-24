@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>You are my pet</h1>
+    <button onclick="getUser()">Get The User  </button>
+    <button onclick="get_random_quote()">Get a Random Quote</button>
+
+    <script>
+        //Invoke used to call a rust function
+        // With_global_tauri needed for this api
+        const invoke = window.__TAURI__.core.invoke
+
+
+        async function getUser(){
+            await invoke("get_user")
+        }
+
+        async function get_random_quote(){
+            await invoke("get_random_quote")
+        }
+    </script>
+    
+</body>
+</html>
